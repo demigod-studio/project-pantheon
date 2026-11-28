@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demigod Studio | Websites built at godspeed</title>
+<meta name="description" content="Demigod Studio builds websites with AI at godspeed. Project Pantheon: 10 original rivals to the world's most visited websites, built in 10 days.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Demigod Studio | Websites built at godspeed">
+<meta property="og:description" content="Project Pantheon: 10 original rival websites in 10 days, built with AI.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23f1ece2'/%3E%3Ctext x='32' y='41' font-family='Arial Black,Arial,sans-serif' font-size='26' font-weight='900' text-anchor='middle' fill='%230a0a0a'%3EDS%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.className+=' js'</script>
+<style>
+:root{
+  --cream:#f1ece2;--black:#0a0a0a;--line:rgba(10,10,10,.2);
+  --display:"Archivo Black","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --body:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--cream);font:400 1rem/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:100;padding:.7rem 1rem;border-radius:8px;background:var(--cream);color:var(--black);font-weight:700}
+.skip:focus{top:1rem}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 5vw;background:rgba(10,10,10,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(241,236,226,.14)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:900 .92rem var(--display);letter-spacing:.05em;text-transform:uppercase}
+.mark{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--black);font:900 .85rem var(--display);letter-spacing:-.05em}
+.nav__prog{display:flex;align-items:center;gap:.7rem;font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.nav__bar{width:90px;height:6px;border-radius:99px;background:rgba(241,236,226,.2);overflow:hidden}
+.nav__bar i{display:block;height:100%;background:var(--cream);transform-origin:left;transform:scaleX(var(--p,.03));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.9rem 1.4rem;border:2px solid var(--cream);border-radius:999px;background:transparent;color:var(--cream);font:700 .98rem var(--body);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn--cream{background:var(--cream);color:var(--black)}
+.btn--cream:hover{background:transparent;color:var(--cream)}
+.btn--ghost:hover{background:var(--cream);color:var(--black)}
+.btn--black{background:var(--black);border-color:var(--black);color:var(--cream)}
+.btn--black:hover{background:transparent;color:var(--black)}
+.btn--sm{padding:.55rem 1rem;font-size:.85rem}
+
+/* hero */
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:640px;min-height:calc(100svh - 62px);padding:clamp(3rem,7vw,6rem) 5vw}
+.hero__inner{position:relative;z-index:2;max-width:min(780px,62%)}
+.hero__stage{position:absolute;inset:0;z-index:1}
+.hero__stage canvas{width:100%;height:100%}
+.eyebrow{margin:0;font:600 .76rem var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.78}
+.hero__title{margin:.9rem 0 1.4rem;font:900 clamp(2.8rem,7.6vw,7.2rem)/.92 var(--display);letter-spacing:-.045em;text-transform:uppercase}
+.hero__title span{display:block}
+.outline{color:transparent;-webkit-text-stroke:2px var(--cream)}
+.hero__lead{max-width:52ch;margin:0 0 2rem;font-size:clamp(1.02rem,1.5vw,1.25rem);color:rgba(241,236,226,.8)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:1.4rem clamp(1.4rem,4vw,2.6rem);margin:0}
+.facts div{min-width:4.2rem}
+.facts dt{font:900 clamp(1.8rem,3vw,2.6rem)/1 var(--display);letter-spacing:-.04em}
+.facts dd{margin:.2rem 0 0;font:600 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+
+/* tape */
+.tape{overflow:hidden;white-space:nowrap;background:var(--cream);color:var(--black);border-block:2px solid var(--black)}
+.tape__track{display:flex;width:max-content;animation:tape 40s linear infinite}
+.tape__group{display:flex;gap:2.2rem;padding:.85rem 1.1rem;font:900 1rem var(--display);letter-spacing:.06em;text-transform:uppercase}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:clamp(4rem,9vw,8rem) 5vw}
+.sec--cream{background:var(--cream);color:var(--black)}
+.sec__head{max-width:920px;margin-bottom:clamp(2rem,4vw,3.2rem)}
+.sec__title{margin:.8rem 0 1.1rem;font:900 clamp(2rem,5.4vw,4.6rem)/.98 var(--display);letter-spacing:-.04em;text-transform:uppercase}
+.lead{max-width:60ch;margin:0;font-size:clamp(1.02rem,1.5vw,1.22rem);opacity:.85}
+
+/* progress rail */
+.rail{display:flex;align-items:center;margin:0 0 2rem;padding:0;list-style:none}
+.rail li{display:flex;flex:1;align-items:center;font:600 .68rem var(--mono)}
+.rail li::before{content:attr(data-d);display:grid;place-items:center;flex:none;width:26px;height:26px;border:2px solid var(--black);border-radius:50%;transition:background .4s,color .4s}
+.rail li::after{content:"";flex:1;height:2px;margin:0 4px;background:var(--line)}
+.rail li:last-child{flex:none}
+.rail li:last-child::after{display:none}
+.rail li.on::before{background:var(--black);color:var(--cream)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.card{position:relative;display:flex;flex-direction:column;gap:.35rem;min-height:236px;padding:1.1rem;border:2px solid var(--black);border-radius:18px;background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(10,10,10,.07) 9px 10px);color:var(--black);transition:background-color .5s,color .5s,transform .3s}
+.card:hover{transform:translateY(-4px)}
+.card__top{display:flex;align-items:center;justify-content:space-between;font:600 .72rem var(--mono);letter-spacing:.12em}
+.lock .shackle{transition:transform .45s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:right bottom}
+.card__name{margin:auto 0 0;font:900 clamp(1.7rem,2.3vw,2.2rem)/1 var(--display);letter-spacing:-.03em;text-transform:uppercase}
+.card__cat{margin:0;font-weight:700}
+.card__vs{margin:0;font-size:.92rem;opacity:.85}
+.card__state{display:flex;align-items:center;gap:.5rem;margin:.7rem 0 0;padding-top:.7rem;border-top:1px solid currentColor;font:600 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.card__state::before{content:"";width:9px;height:9px;flex:none;border:2px solid currentColor;border-radius:50%}
+.card__link{position:absolute;inset:0;border-radius:16px}
+.card.is-live{background:var(--black);color:var(--cream)}
+.card.is-live .lock .shackle{transform:translateY(-3px) rotate(-22deg)}
+.card.is-live .card__state::before{background:currentColor;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(241,236,226,.25)}}
+.preview{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1.6rem}
+.preview p{margin:0;font:600 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(1.6rem,3vw,3rem);margin:0 0 2.6rem;padding:0;list-style:none}
+.step{padding-top:1.2rem;border-top:2px solid var(--cream)}
+.step__n{font:900 clamp(3rem,6vw,5rem)/1 var(--display);color:transparent;-webkit-text-stroke:2px var(--cream)}
+.step h3{margin:.7rem 0 .5rem;font:900 1.45rem var(--display);letter-spacing:-.02em;text-transform:uppercase}
+.step p{margin:0;color:rgba(241,236,226,.78)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none}
+.chips li{padding:.45rem .95rem;border:1.5px solid rgba(241,236,226,.5);border-radius:999px;font:600 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* contact */
+.cta{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.cta .sec__head{margin:0}
+.form{display:grid;gap:1.1rem;padding:clamp(1.3rem,3vw,2rem);border:2px solid var(--black);border-radius:22px;background:rgba(255,255,255,.35)}
+.form label{display:grid;gap:.4rem;font:700 .8rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.form select,.form textarea{width:100%;padding:.85rem 1rem;border:2px solid var(--black);border-radius:12px;background:var(--cream);color:var(--black);font:400 1rem var(--body);letter-spacing:0;text-transform:none}
+.form textarea{min-height:110px;resize:vertical}
+.form__status{min-height:1.4em;margin:0;font-size:.9rem}
+
+/* footer */
+.foot{display:flex;flex-wrap:wrap;gap:1.6rem 3rem;align-items:flex-start;justify-content:space-between;padding:3rem 5vw 2.6rem}
+.foot__links{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin:0;padding:0;list-style:none;font-weight:700}
+.foot__fine{flex-basis:100%;max-width:78ch;margin:0;font-size:.82rem;color:rgba(241,236,226,.62)}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 60ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{display:block;min-height:0}
+  .hero__inner{max-width:none}
+  .hero__stage{position:relative;height:min(104vw,520px);margin:1.2rem -5vw -3.5rem}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .brand span:last-child{display:none}
+  .nav__bar{width:56px}
+  .rail li::before{width:21px;height:21px;font-size:.6rem}
+  .card{min-height:172px}
+  .card__name{margin-top:.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#pantheon">Skip to Project Pantheon</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Demigod Studio, back to top"><span class="mark" aria-hidden="true">DS</span><span>Demigod Studio</span></a>
+  <div class="nav__prog">
+    <span>Day <b data-day-now>0</b>/10</span>
+    <div class="nav__bar" role="progressbar" aria-label="Project Pantheon launch progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i></i></div>
+  </div>
+  <a class="btn btn--cream btn--sm" href="#contact">Build with us</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <p class="eyebrow">Project Pantheon &middot; Day <span data-day-now>0</span> of 10</p>
+      <h1 class="hero__title" id="hero-title"><span>Websites</span><span>built at</span><span class="outline">godspeed.</span></h1>
+      <p class="hero__lead">Demigod Studio is half human, half AI. For the next 10 days we are building 10 original rivals to the most visited websites on Earth, one new build every day.</p>
+      <div class="hero__cta">
+        <a class="btn btn--cream" href="#pantheon">See the 10 builds <span aria-hidden="true">&darr;</span></a>
+        <a class="btn btn--ghost" href="https://ig.me/m/dem_igod1000" target="_blank" rel="noopener">DM us on Instagram</a>
+      </div>
+      <dl class="facts">
+        <div><dt>10</dt><dd>Sites</dd></div>
+        <div><dt>10</dt><dd>Days</dd></div>
+        <div><dt>1</dt><dd>Studio</dd></div>
+      </dl>
+    </div>
+    <div class="hero__stage" aria-hidden="true"><canvas id="column"></canvas></div>
+  </section>
+
+  <div class="tape" aria-hidden="true">
+    <div class="tape__track">
+      <div class="tape__group"><span>Project Pantheon</span><span>&#10022;</span><span>10 sites</span><span>&#10022;</span><span>10 days</span><span>&#10022;</span><span>Built with AI</span><span>&#10022;</span><span>One new build every day</span><span>&#10022;</span></div>
+      <div class="tape__group"><span>Project Pantheon</span><span>&#10022;</span><span>10 sites</span><span>&#10022;</span><span>10 days</span><span>&#10022;</span><span>Built with AI</span><span>&#10022;</span><span>One new build every day</span><span>&#10022;</span></div>
+    </div>
+  </div>
+
+  <section class="sec sec--cream" id="pantheon" aria-labelledby="pantheon-title">
+    <div class="sec__head reveal">
+      <p class="eyebrow">The challenge</p>
+      <h2 class="sec__title" id="pantheon-title">Ten giants. Ten gods. Ten days.</h2>
+      <p class="lead">Every build takes on one of the world's most visited websites (ranked by Similarweb, August 2026). The sites are original. Only the ambition is borrowed. Each card unlocks on launch day.</p>
+    </div>
+
+    <ol class="rail reveal" id="rail" aria-label="Launch progress by day">
+      <li data-d="0"></li><li data-d="1"></li><li data-d="2"></li><li data-d="3"></li><li data-d="4"></li><li data-d="5"></li><li data-d="6"></li><li data-d="7"></li><li data-d="8"></li><li data-d="9"></li><li data-d="10"></li>
+    </ol>
+
+    <ul class="grid" id="grid">
+      <li class="card reveal" style="--i:0" data-day="1" data-name="Argus">
+        <div class="card__top"><span>DAY 01</span><svg class="lock" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></div>
+        <h3 class="card__name">Argus</h3><p class="card__cat">Search</p><p class="card__vs">Takes on Google &middot; #1</p>
+        <p class="card__state"><span class="state-text">Locked &middot; unlocks Day 1</span></p><a class="card__link" hidden aria-label="Open Argus"></a>
+      </li>
+      <li class="card reveal" style="--i:1" data-day="2" data-name="Helios">
+        <div class="card__top"><span>DAY 02</span><svg class="lock" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></div>
+        <h3 class="card__name">Helios</h3><p class="card__cat">Video</p><p class="card__vs">Takes on YouTube &middot; #2</p>
+        <p class="card__state"><span class="state-text">Locked &middot; unlocks Day 2</span></p><a class="card__link" hidden aria-label="Open Helios"></a>
+      </li>
+      <li class="card reveal" style="--i:2" data-day="3" data-name="Iris">
+        <div class="card__top"><span>DAY 03</span><svg class="lock" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></div>
+        <h3 class="card__name">Iris</h3><p class="card__cat">Photos</p><p class="card__vs">Takes on Instagram &middot; #4</p>
+        <p class="card__state"><span class="state-text">Locked &middot; unlocks Day 3</span></p><a class="card__link" hidden aria-label="Open Iris"></a>
+      </li>
+      <li class="card reveal" style="--i:3" data-day="4" data-name="Metis">
+        <div class="card__top"><span>DAY 04</span><svg class="lock" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></div>
+        <h3 class="card__name">Metis</h3><p class="card__cat">AI chat</p><p class="card__vs">Takes on ChatGPT &middot; #5</p>
+        <p class="card__state"><span class="state-text">Locked &middot; unlocks Day 4</span></p><a class="card__link" hidden aria-label="Open Metis"></a>
+      </li>
+      <li class="card reveal" style="--i:4" data-day="5" data-name="Pheme">
+        <div class="card__top"><span>DAY 05</span><svg class="lock" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></div>
+        <h3 class="card__name">Pheme</h3><p class="card__cat">Social posts</p><p class="card__vs">Takes on X &middot; #6</p>
+        <p class="card__state"><span class="state-text">Locked &middot; unlocks Day 5</span></p><a class="card__link" hidden aria-label="Open Pheme"></a>
+      </li>
+      <li class="card reveal" style="--i:5" data-day="6" data-name="Agora">
+        <div class="card__top"><span>DAY 06</span><svg class="lock" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></div>
+        <h3 class="card__name">Agora</h3><p class="card__cat">Communities</p><p class="card__vs">Takes on Reddit &middot; #7</p>
+        <p class="card__state"><span class="state-text">Locked &middot; unlocks Day 6</span></p><a class="card__link" hidden aria-label="Open Agora"></a>
+      </li>
+      <li class="card reveal" style="--i:6" data-day="7" data-name="Kairos">
+        <div class="card__top"><span>DAY 07</span><svg class="lock" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></div>
+        <h3 class="card__name">Kairos</h3><p class="card__cat">Short video</p><p class="card__vs">Takes on TikTok &middot; #9</p>
+        <p class="card__state"><span class="state-text">Locked &middot; unlocks Day 7</span></p><a class="card__link" hidden aria-label="Open Kairos"></a>
+      </li>
+      <li class="card reveal" style="--i:7" data-day="8" data-name="Talaria">
+        <div class="card__top"><span>DAY 08</span><svg class="lock" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></div>
+        <h3 class="card__name">Talaria</h3><p class="card__cat">Messaging</p><p class="card__vs">Takes on WhatsApp &middot; #10</p>
+        <p class="card__state"><span class="state-text">Locked &middot; unlocks Day 8</span></p><a class="card__link" hidden aria-label="Open Talaria"></a>
+      </li>
+      <li class="card reveal" style="--i:8" data-day="9" data-name="Midas">
+        <div class="card__top"><span>DAY 09</span><svg class="lock" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></div>
+        <h3 class="card__name">Midas</h3><p class="card__cat">Shopping</p><p class="card__vs">Takes on Amazon &middot; #13</p>
+        <p class="card__state"><span class="state-text">Locked &middot; unlocks Day 9</span></p><a class="card__link" hidden aria-label="Open Midas"></a>
+      </li>
+      <li class="card reveal" style="--i:9" data-day="10" data-name="Morpheus">
+        <div class="card__top"><span>DAY 10</span><svg class="lock" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg></div>
+        <h3 class="card__name">Morpheus</h3><p class="card__cat">Streaming</p><p class="card__vs">Takes on Netflix &middot; #19</p>
+        <p class="card__state"><span class="state-text">Locked &middot; unlocks Day 10</span></p><a class="card__link" hidden aria-label="Open Morpheus"></a>
+      </li>
+    </ul>
+
+    <div class="preview">
+      <button class="btn btn--black" id="preview" type="button" aria-pressed="false">&#9654; Preview the unlock</button>
+      <p id="preview-note">See how the gates open as the days go live.</p>
+    </div>
+    <p class="sr" id="announce" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="sec" id="how" aria-labelledby="how-title">
+    <div class="sec__head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2 class="sec__title" id="how-title">Half human. Half AI. Fully shipped.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal" style="--i:0"><div class="step__n" aria-hidden="true">01</div><h3>Pick a giant</h3><p>We start from the most visited websites on Earth and find the one thing each of them does badly.</p></li>
+      <li class="step reveal" style="--i:1"><div class="step__n" aria-hidden="true">02</div><h3>Build in a day</h3><p>AI-assisted vibecoding plus hand-tuned design: one working, clickable prototype, every single day.</p></li>
+      <li class="step reveal" style="--i:2"><div class="step__n" aria-hidden="true">03</div><h3>Ship in public</h3><p>Every build gets a live link, source code on GitHub and a short breakdown of how it was made.</p></li>
+    </ol>
+    <ul class="chips reveal" aria-label="What every build aims for">
+      <li>Mobile-first</li><li>Keyboard friendly</li><li>Fast by design</li><li>100% original brands</li>
+    </ul>
+  </section>
+
+  <section class="sec sec--cream" id="contact" aria-labelledby="contact-title">
+    <div class="cta">
+      <div class="sec__head reveal">
+        <p class="eyebrow">Work with us</p>
+        <h2 class="sec__title" id="contact-title">Want a site like this?</h2>
+        <p class="lead">Tell us what you need in a sentence. We copy your brief and open an Instagram DM. Paste it, send it, done.</p>
+      </div>
+      <div class="form reveal" style="--i:1">
+        <label>What do you need?
+          <select id="need">
+            <option>A business website</option>
+            <option>A portfolio site</option>
+            <option>An online store</option>
+            <option>A web app prototype</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Your brief (optional)
+          <textarea id="brief" maxlength="280" placeholder="e.g. A fast, beautiful website for my cafe"></textarea>
+        </label>
+        <a class="btn btn--black" id="dm" href="https://ig.me/m/dem_igod1000" target="_blank" rel="noopener">Copy brief &amp; open Instagram DM <span aria-hidden="true">&nearr;</span></a>
+        <p class="form__status" id="dm-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#top" aria-label="Demigod Studio, back to top"><span class="mark" aria-hidden="true">DS</span><span>Demigod Studio</span></a>
+  <ul class="foot__links">
+    <li><a href="https://www.instagram.com/dem_igod1000/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://x.com/dem_igod1000" target="_blank" rel="noopener">X</a></li>
+    <li><a href="https://github.com/demigod-studio" target="_blank" rel="noopener">GitHub</a></li>
+  </ul>
+  <p class="foot__fine">&copy; 2026 Demigod Studio. Project Pantheon sites are original works. They are not affiliated with or endorsed by the websites they take on. Rankings: Similarweb, August 2026.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---- launch controls: edit these on each launch day ---- */
+  var LIVE_DAYS = 0;          // how many Pantheon sites are live (0 to 10)
+  var LAUNCHED = {            // day number -> live URL, e.g. 1: 'https://argus.netlify.app'
+  };
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---- reveal on scroll ---- */
+  var reveals = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---- unlock logic ---- */
+  var cards = $$('.card');
+  var dayEls = $$('[data-day-now]');
+  var barFill = $('.nav__bar i');
+  var bar = $('.nav__bar');
+  var rail = $$('#rail li');
+  var announce = $('#announce');
+  var previewBtn = $('#preview');
+  var previewNote = $('#preview-note');
+  var timers = [];
+  var previewing = false;
+
+  function applyLive(n, say) {
+    dayEls.forEach(function (el) { el.textContent = n; });
+    barFill.style.setProperty('--p', Math.max(n / 10, 0.03));
+    bar.setAttribute('aria-valuenow', n);
+    rail.forEach(function (li) { li.classList.toggle('on', +li.dataset.d <= n); });
+    cards.forEach(function (c) {
+      var d = +c.dataset.day, live = d <= n, url = LAUNCHED[d];
+      var link = $('.card__link', c), label = $('.state-text', c);
+      c.classList.toggle('is-live', live);
+      if (live && url) { link.href = url; link.target = '_blank'; link.rel = 'noopener'; link.hidden = false; }
+      else { link.hidden = true; link.removeAttribute('href'); }
+      label.textContent = live ? (url ? 'Live now · open site' : 'Unlocked') : 'Locked · unlocks Day ' + d;
+    });
+    if (say) announce.textContent = say;
+  }
+
+  function resetPreview() {
+    timers.forEach(clearTimeout); timers = []; previewing = false;
+    previewBtn.innerHTML = '&#9654; Preview the unlock';
+    previewBtn.setAttribute('aria-pressed', 'false');
+    previewNote.textContent = 'See how the gates open as the days go live.';
+    applyLive(LIVE_DAYS, 'Preview reset.');
+  }
+
+  previewBtn.addEventListener('click', function () {
+    if (previewing) { resetPreview(); return; }
+    previewing = true;
+    previewBtn.innerHTML = '&#8634; Reset';
+    previewBtn.setAttribute('aria-pressed', 'true');
+    previewNote.textContent = 'Preview only. Nothing is live yet.';
+    var step = reduce ? 80 : 280;
+    cards.forEach(function (c, i) {
+      timers.push(setTimeout(function () { applyLive(i + 1, 'Day ' + (i + 1) + ' unlocked: ' + c.dataset.name); }, step * (i + 1)));
+    });
+  });
+
+  if (LIVE_DAYS >= 10) { previewBtn.parentNode.hidden = true; }
+  applyLive(LIVE_DAYS);
+
+  /* ---- instagram brief ---- */
+  var dm = $('#dm'), status = $('#dm-status');
+  dm.addEventListener('click', function () {
+    var need = $('#need').value.toLowerCase();
+    var brief = $('#brief').value.trim();
+    var text = "Hi Demigod Studio! I'd like " + need + (brief ? ': ' + brief : '.') + ' (via your website)';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { status.textContent = 'Brief copied. Paste it into the DM.'; },
+        function () { status.textContent = 'Could not copy automatically. Just type your brief in the DM.'; }
+      );
+    } else {
+      status.textContent = 'Opening Instagram. Type your brief in the DM.';
+    }
+  });
+
+  /* ---- 3D column (hand-rolled canvas, no libraries) ---- */
+  var cv = $('#column'), ctx = cv.getContext('2d');
+  var TAU = Math.PI * 2, segs = [];
+
+  function seg(a, b) { segs.push([a[0], a[1], a[2], b[0], b[1], b[2]]); }
+  function ring(y, r, n) {
+    for (var i = 0; i < n; i++) {
+      var a1 = i / n * TAU, a2 = (i + 1) / n * TAU;
+      seg([Math.cos(a1) * r, y, Math.sin(a1) * r], [Math.cos(a2) * r, y, Math.sin(a2) * r]);
+    }
+  }
+  function slab(y0, y1, h) {
+    var c = [[-h, -h], [h, -h], [h, h], [-h, h]];
+    for (var i = 0; i < 4; i++) {
+      var p = c[i], q = c[(i + 1) % 4];
+      seg([p[0], y0, p[1]], [q[0], y0, q[1]]);
+      seg([p[0], y1, p[1]], [q[0], y1, q[1]]);
+      seg([p[0], y0, p[1]], [p[0], y1, p[1]]);
+    }
+  }
+  function shaftR(t) { return 1 - 0.2 * t + 0.035 * Math.sin(Math.PI * t); }
+
+  (function build() {
+    var Y0 = -2.35, Y1 = 2.05, FLUTES = 20, STEPS = 10, i, k;
+    slab(-3.0, -2.8, 1.9); slab(-2.8, -2.6, 1.6); slab(-2.6, -2.4, 1.3);
+    ring(-2.4, 1.08, 32);
+    for (i = 0; i < FLUTES; i++) {
+      var a = i / FLUTES * TAU, prev = null;
+      for (k = 0; k <= STEPS; k++) {
+        var t = k / STEPS, r = shaftR(t), y = Y0 + (Y1 - Y0) * t;
+        var p = [Math.cos(a) * r, y, Math.sin(a) * r];
+        if (prev) seg(prev, p);
+        prev = p;
+      }
+    }
+    [0, 0.12, 0.3, 0.5, 0.7, 0.88, 1].forEach(function (t) { ring(Y0 + (Y1 - Y0) * t, shaftR(t), 32); });
+    ring(2.2, 0.98, 32); ring(2.35, 1.14, 32); ring(2.45, 1.22, 32);
+    slab(2.45, 2.75, 1.45);
+  })();
+
+  var W = 0, H = 0, DPR = 1, cx = 0, cy = 0, S = 40, wide = true;
+  var wideMQ = window.matchMedia('(min-width: 901px)');
+  var mx = 0, my = 0, tx = 0, ty = 0, running = false, visible = true, raf = 0;
+
+  function resize() {
+    var r = cv.getBoundingClientRect();
+    W = Math.max(r.width, 1); H = Math.max(r.height, 1);
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    wide = wideMQ.matches;
+    cx = wide ? W * 0.74 : W * 0.5;
+    cy = H * 0.5;
+    S = wide ? Math.min(H * 0.105, W * 0.1) : Math.min(H * 0.105, W * 0.2);
+    draw(performance.now());
+  }
+
+  var BUCKETS = 6;
+  function draw(now) {
+    var t = reduce ? 0 : now;
+    var ry = (reduce ? 0.7 : t * 0.00022) + mx * 0.9;
+    var rx = 0.2 + my * 0.14;
+    var cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
+    var D = 14, F = S * D;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, S * 5.2);
+    g.addColorStop(0, 'rgba(241,236,226,0.13)'); g.addColorStop(1, 'rgba(241,236,226,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    var buckets = [], b, i;
+    for (b = 0; b < BUCKETS; b++) buckets.push([]);
+
+    function proj(x, y, z) {
+      var x1 = x * cY - z * sY, z1 = x * sY + z * cY;
+      var y2 = y * cX - z1 * sX, z2 = y * sX + z1 * cX;
+      var k = F / (D + z2);
+      return [cx + x1 * k, cy - (y2 + 0.1) * k, z2];
+    }
+
+    for (i = 0; i < segs.length; i++) {
+      var s = segs[i], p = proj(s[0], s[1], s[2]), q = proj(s[3], s[4], s[5]);
+      var zm = (p[2] + q[2]) / 2;
+      var a = Math.min(Math.max(0.58 - zm * 0.2, 0.12), 0.95);
+      b = Math.min(BUCKETS - 1, Math.floor((a - 0.12) / (0.83 / BUCKETS)));
+      buckets[b].push(p[0], p[1], q[0], q[1]);
+    }
+    ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(1, S * 0.026);
+    for (b = 0; b < BUCKETS; b++) {
+      var arr = buckets[b]; if (!arr.length) continue;
+      ctx.strokeStyle = 'rgba(241,236,226,' + (0.12 + (b + 0.5) * (0.83 / BUCKETS)).toFixed(3) + ')';
+      ctx.beginPath();
+      for (i = 0; i < arr.length; i += 4) { ctx.moveTo(arr[i], arr[i + 1]); ctx.lineTo(arr[i + 2], arr[i + 3]); }
+      ctx.stroke();
+    }
+
+    /* halo of light orbiting above the capital */
+    var N = 56, hr = 1.75, hy = 3.55, tilt = 0.35, spin = reduce ? 0 : -t * 0.0006;
+    ctx.fillStyle = '#f1ece2';
+    for (i = 0; i < N; i++) {
+      var ang = i / N * TAU + spin;
+      var hx = Math.cos(ang) * hr, hz = Math.sin(ang) * hr;
+      var hy2 = hy + hz * tilt;
+      var hp = proj(hx, hy2, hz);
+      var al = Math.min(Math.max(0.55 - hp[2] * 0.2, 0.15), 1);
+      ctx.globalAlpha = al;
+      ctx.beginPath(); ctx.arc(hp[0], hp[1], Math.max(1.1, S * 0.04), 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(now) {
+    mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
+    draw(now);
+    raf = running ? requestAnimationFrame(loop) : 0;
+  }
+  function start() { if (!running && visible && !reduce && !document.hidden) { running = true; raf = requestAnimationFrame(loop); } }
+  function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+  var hero = $('.hero');
+  hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - 0.5;
+    ty = (e.clientY - r.top) / r.height - 0.5;
+  });
+  hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible ? start() : stop(); }, { threshold: 0 }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  window.addEventListener('resize', resize);
+  resize();
+  start();
+})();
+</script>
+</body>
+</html>
