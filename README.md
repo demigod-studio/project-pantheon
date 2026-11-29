@@ -2,13 +2,15 @@
 
 **Demigod Studio** is building 10 original rival websites in 10 days with AI vibecoding. Each site takes on one of the world's most visited websites (Similarweb, August 2026).
 
+**Live hub:** https://demigodstudio.netlify.app
+
 Follow along: [Instagram](https://www.instagram.com/dem_igod1000/) · [X](https://x.com/dem_igod1000) · [GitHub](https://github.com/demigod-studio)
 
 ## The builds
 
 | Day | Site | Category | Takes on | Status |
 |---|---|---|---|---|
-| 0 | [Demigod Studio](sites/studio) | Studio hub | n/a | Built |
+| 0 | [Demigod Studio](sites/studio) | Studio hub | n/a | [Live](https://demigodstudio.netlify.app) |
 | 1 | Argus | Search | Google (#1) | Locked |
 | 2 | Helios | Video | YouTube (#2) | Locked |
 | 3 | Iris | Photos | Instagram (#4) | Locked |
