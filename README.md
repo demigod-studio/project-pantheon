@@ -11,7 +11,7 @@ Follow along: [Instagram](https://www.instagram.com/dem_igod1000/) · [X](https:
 | Day | Site | Category | Takes on | Status |
 |---|---|---|---|---|
 | 0 | [Demigod Studio](sites/studio) | Studio hub | n/a | [Live](https://demigodstudio.netlify.app) |
-| 1 | Argus | Search | Google (#1) | Locked |
+| 1 | [Argus](sites/argus) | Search | Google (#1) | Built |
 | 2 | Helios | Video | YouTube (#2) | Locked |
 | 3 | Iris | Photos | Instagram (#4) | Locked |
 | 4 | Metis | AI chat | ChatGPT (#5) | Locked |
@@ -39,12 +39,23 @@ var LAUNCHED = { 1: 'https://your-argus-link.netlify.app' };
 
 The matching card flips from locked to live and links to the site.
 
+## Day 1: Argus
+
+A search prototype: a hundred eyes, split between three sources, open as each one answers.
+
+- **Searches:** Wikipedia, Hacker News and Open Library, straight from the browser with no API keys. It does not search the whole web.
+- **Works:** live search, suggestions, source filters, result preview, phone and desktop layouts, keyboard use, reduced motion.
+- **Fallback:** if a source doesn't answer, three example searches (Greek mythology, Black holes, The Odyssey) show a saved sample from 29 Nov 2026, labelled on screen.
+- **Offline demo:** add `?demo=1` to the address to use only the saved samples.
+
+`sites/argus/index.html` is one self-contained file with no build step or dependencies. The embedded fonts (Cardo and Inter) are under the SIL Open Font License, see `sites/argus/OFL.txt`. Wikipedia text is CC BY-SA 4.0.
+
 ## Folder layout
 
 ```
 project-pantheon/
   sites/
     studio/     Day 0: Demigod Studio
-    argus/      Day 1 (coming)
+    argus/      Day 1: Argus
     ...
 ```
